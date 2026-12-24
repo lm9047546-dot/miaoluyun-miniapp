@@ -1,0 +1,28 @@
+<view class="page">
+ <block wx:if="{{!current && !chatting}}">
+  <view class="hero"><view class="eyebrow">MIAOLUYUN · PRODUCT STUDIO</view><view class="title">{{catalog.brand}}</view><view class="subtitle">精选产品 · 透明参考价格</view><view class="orb"></view></view>
+  <view class="sectionhead"><text class="heading">产品展示</text><text class="small">参考报价</text></view>
+  <view class="tabs"><view wx:for="{{categories}}" wx:key="*this" data-index="{{index}}" bindtap="selectCategory" class="tab {{active === index ? 'selected' : ''}}">{{item}}</view></view>
+  <view class="cards"><view wx:for="{{visible}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="openProduct">
+   <image wx:if="{{item.image}}" class="productImage" src="{{item.image}}" mode="aspectFill"/>
+   <view wx:else class="placeholder">产品图片待补充</view>
+   <view class="name">{{item.name}}</view><view class="desc">{{item.description}}</view><view class="price">¥{{item.price}} <text class="unit">/ {{item.unit}}</text></view>
+   <view class="detailLink">查看详情与视频 →</view>
+  </view></view>
+  <view class="disclaimer">价格为参考报价，详情请咨询商家。</view>
+  <view class="contact" bindtap="contact"><view><view class="contactTitle">添加微信咨询</view><view class="contactSub">复制商家微信号</view></view><view class="arrow">→</view></view>
+  <view class="contact chatEntry" bindtap="openChat"><view class="contactTitle">智能 AI 客服</view><view class="arrow">→</view></view>
+ </block>
+ <block wx:if="{{current && !chatting}}">
+  <view class="back" bindtap="home">← 返回产品</view>
+  <view class="card"><image wx:if="{{current.image}}" class="productImage" src="{{current.image}}" mode="widthFix"/>
+  <view class="name">{{current.name}}</view><view class="price">¥{{current.price}} / {{current.unit}}</view><view class="desc">{{current.description}}</view>
+  <view class="name">产品视频演示</view><video wx:if="{{current.video}}" src="{{current.video}}" controls class="video"/><view wx:else class="placeholder">视频待补充</view></view>
+  <view class="contact chatEntry" bindtap="contact"><view class="contactTitle">添加微信咨询</view><view class="arrow">→</view></view>
+ </block>
+ <block wx:if="{{chatting}}">
+  <view class="back" bindtap="home">← 返回产品</view><view class="heading">智能客服 · 演示</view>
+  <view class="card chatbox"><view wx:for="{{messages}}" wx:key="index" class="bubble">{{item.role}}：{{item.text}}</view></view>
+  <view class="inputrow"><input placeholder="请输入问题" value="{{question}}" bindinput="input" bindconfirm="send"/><button bindtap="send">发送</button></view>
+ </block>
+</view>

@@ -1,0 +1,36 @@
+{
+  "brand": "妙露云",
+  "wechat": "",
+  "products": [
+    {
+      "id": "p1",
+      "name": "产品展示示例 A",
+      "category": "精选产品",
+      "price": 99,
+      "unit": "件",
+      "description": "产品介绍待补充。",
+      "image": "",
+      "video": ""
+    },
+    {
+      "id": "p2",
+      "name": "产品展示示例 B",
+      "category": "基础产品",
+      "price": 168,
+      "unit": "件",
+      "description": "产品介绍待补充。",
+      "image": "",
+      "video": ""
+    }
+  ],
+  "faq": [
+    {
+      "question": "价格",
+      "answer": "请查看产品卡片上的参考价格，具体报价可添加微信咨询。"
+    },
+    {
+      "question": "视频",
+      "answer": "进入产品详情即可查看已上传的演示视频。"
+    }
+  ]
+}
